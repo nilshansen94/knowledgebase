@@ -1,24 +1,42 @@
 @if (!addSnippet && !editingSnippet) {
   <button id="add-snippet-btn"
-    class="material-symbols-outlined"
-    (click)="addSnippet = !addSnippet"
-    [disabled]="!hasFolders"
-    tooltip="add item"
-    placement="bottom"
-    [delay]="300"
-  >add_notes</button>
+          class="material-symbols-outlined"
+          (click)="addSnippet = !addSnippet"
+          [disabled]="!hasFolders"
+          tooltip="add item"
+          placement="bottom"
+          [delay]="300"
+  >add_notes
+  </button>
 }
 
 @if (addSnippet || editingSnippet) {
   <div class="editor">
-    <input type="text" placeholder="title" [(ngModel)]="newSnippetTitle">
-    <button class="secondary snippet-public" (click)="newSnippetPublic = !newSnippetPublic">
-      <span class="material-icons">{{newSnippetPublic ? 'public': 'lock'}}</span>
-    </button>
-    <!-- todo maybe use ngx-editor (based on ProseMirror) -->
-    <md-editor
-      [(ngModel)]="newSnippetContent"
+    <div class="new-snippet-header">
+      <input type="text" placeholder="title" [(ngModel)]="newSnippetTitle">
+      <button class="secondary snippet-public" (click)="newSnippetPublic = !newSnippetPublic">
+        <span class="material-icons">{{ newSnippetPublic ? 'public' : 'lock' }}</span>
+      </button>
+      <button class="secondary" [class.active]="!showWysiwygEditor" (click)="showWysiwygEditor = !showWysiwygEditor">
+        <span class="material-icons">code</span>
+      </button>
+      @if (showWysiwygEditor) {
+        <button class="secondary preview-toggle" (click)="togglePreview()" title="Toggle Preview" [class.active]="showPreview">
+          <span class="material-icons">preview</span>
+        </button>
+      }
+    </div>
+
+    @if (showWysiwygEditor) {
+      <app-editor
+        [(title)]="newSnippetTitle"
+        [(content)]="newSnippetContent"
+        [showPreview]="showPreview"
       />
+    } @else {
+      <md-editor [(ngModel)]="newSnippetContent"/>
+    }
+
     @if (addSnippet) {
       <div class="action-bar">
         <button (click)="saveSnippet()" class="primary">save</button>
@@ -66,7 +84,7 @@
       (deleteSnippet)="this.deleteSnippet.emit($event)"
       (togglePublic)="togglePublic.emit($event)"
       (pinSnippet)="pinSnippet.emit($event)"
-      />
+    />
   }
 </ngx-masonry>
 <div #scrollSentinel class="scroll-sentinel"></div>

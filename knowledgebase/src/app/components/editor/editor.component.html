@@ -1,0 +1,21 @@
+<div class="editor-container" [class.split-view]="showPreview()">
+  <div class="editor-wrapper">
+    <ngx-editor-menu
+      [editor]="editor"
+      [toolbar]="toolbar">
+    </ngx-editor-menu>
+    <ngx-editor
+      [editor]="editor"
+      [ngModel]="currentContent()"
+      (ngModelChange)="onChange($event)"
+      [placeholder]="'Enter content...'"
+    ></ngx-editor>
+  </div>
+
+  @if (showPreview()) {
+    <div class="preview-panel">
+      @if (title()) { <h5>{{ title() }}</h5> }
+      <markdown [data]="parsedMarkdown || ''"></markdown>
+    </div>
+  }
+</div>

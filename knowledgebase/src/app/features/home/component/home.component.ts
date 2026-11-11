@@ -12,17 +12,19 @@ import {
 } from '@angular/core';
 
 import {FormsModule} from '@angular/forms';
-import {LMarkdownEditorModule} from 'ngx-markdown-editor';
+import {NgxEditorModule} from 'ngx-editor';
 import {DbResult, Folder, Snippet} from '@kb-rest/shared';
 import {SnippetComponent} from '../../snippets/component/snippet.component';
 import {SearchComponent} from '../../../components/search/search.component';
 import {NgxMasonryModule} from 'ngx-masonry';
 import {TooltipDirective} from 'ngx-bootstrap/tooltip';
+import {EditorComponent} from '../../../components/editor/editor.component';
+import {LMarkdownEditorModule} from 'ngx-markdown-editor';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [FormsModule, LMarkdownEditorModule, SnippetComponent, SearchComponent, NgxMasonryModule, TooltipDirective],
+  imports: [FormsModule, NgxEditorModule, SnippetComponent, SearchComponent, NgxMasonryModule, TooltipDirective, EditorComponent, LMarkdownEditorModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,10 +34,13 @@ export class HomeComponent implements OnChanges, AfterViewInit {
   addSnippet: boolean;
   editingSnippet: Snippet;
   newSnippetTitle: string;
-  newSnippetContent: string;
   newSnippetPublic = false;
   currentSearch = '';
   loadingSnippets = true;
+  showWysiwygEditor = true;
+
+  newSnippetContent: string;
+  showPreview = true;
 
   public masonryOptions = {
     animations: {}
@@ -167,4 +172,7 @@ export class HomeComponent implements OnChanges, AfterViewInit {
     this.currentSearch = search;
   }
 
+  protected togglePreview() {
+    this.showPreview = !this.showPreview;
+  }
 }

@@ -1,5 +1,12 @@
 @use "knowledgebase/src/variables" as variables;
 
+.new-snippet-header {
+  display: flex;
+  flex-direction: row;
+  margin-left: 0.5em;
+  column-gap: 0.5em;
+}
+
 .editor {
   position: sticky;
   top: 0;
@@ -8,18 +15,24 @@
   padding-bottom: 0.5rem;
 
   & input {
-    margin-bottom: 0.5rem;
     font-size: 1.5em;
     border: 1px variables.$border-grey solid;
     border-radius: variables.$border-radius;
   }
   button.snippet-public {
-    margin-left: 0.5em;
     font-size: 1.5em;
   }
-  md-editor ::ng-deep .preview-panel {
-    white-space: break-spaces;
+  button.preview-toggle {
+    font-size: 1.2em;
+    padding: 0.25em 0.5em;
+    span {
+      vertical-align: text-bottom;
+    }
   }
+}
+
+button.active {
+  background: variables.$blue-light;
 }
 
 .action-bar {
