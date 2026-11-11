@@ -40,7 +40,6 @@ export class HomeComponent implements OnChanges, AfterViewInit {
   showWysiwygEditor = true;
 
   newSnippetContent: string;
-  showPreview = true;
 
   public masonryOptions = {
     animations: {}
@@ -172,7 +171,4 @@ export class HomeComponent implements OnChanges, AfterViewInit {
     this.currentSearch = search;
   }
 
-  protected togglePreview() {
-    this.showPreview = !this.showPreview;
-  }
 }

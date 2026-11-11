@@ -22,7 +22,7 @@ export class EditorComponent implements OnDestroy {
   title = model<string>();
   content = input<string>();
   contentChange = output<string>();
-  showPreview = input<boolean>(true);
+  showPreview = signal<boolean>(true);
 
 
   public readonly toolbar: Toolbar = [
@@ -70,6 +70,10 @@ export class EditorComponent implements OnDestroy {
 
   ngOnDestroy() {
     this.editor?.destroy();
+  }
+
+  protected togglePreview() {
+    this.showPreview.update(showPreview => !showPreview);
   }
 
   markdownToDoc(markdown: string) {

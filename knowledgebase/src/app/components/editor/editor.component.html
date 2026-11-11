@@ -2,8 +2,21 @@
   <div class="editor-wrapper">
     <ngx-editor-menu
       [editor]="editor"
-      [toolbar]="toolbar">
+      [toolbar]="toolbar"
+      [customMenuRef]="previewMenu">
     </ngx-editor-menu>
+    <ng-template #previewMenu>
+      <div class="NgxEditor__MenuItem NgxEditor__MenuItem--IconContainer">
+        <button
+          type="button"
+          class="NgxEditor__MenuItem--Icon preview-toggle"
+          [class.NgxEditor__MenuItem--Active]="showPreview()"
+          title="Toggle Preview"
+          (click)="togglePreview()">
+          <span class="material-icons" aria-hidden="true">preview</span>
+        </button>
+      </div>
+    </ng-template>
     <ngx-editor
       [editor]="editor"
       [ngModel]="currentContent()"

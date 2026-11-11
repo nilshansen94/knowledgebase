@@ -20,18 +20,12 @@
       <button class="secondary" [class.active]="!showWysiwygEditor" (click)="showWysiwygEditor = !showWysiwygEditor">
         <span class="material-icons">code</span>
       </button>
-      @if (showWysiwygEditor) {
-        <button class="secondary preview-toggle" (click)="togglePreview()" title="Toggle Preview" [class.active]="showPreview">
-          <span class="material-icons">preview</span>
-        </button>
-      }
     </div>
 
     @if (showWysiwygEditor) {
       <app-editor
         [(title)]="newSnippetTitle"
         [(content)]="newSnippetContent"
-        [showPreview]="showPreview"
       />
     } @else {
       <md-editor [(ngModel)]="newSnippetContent"/>
