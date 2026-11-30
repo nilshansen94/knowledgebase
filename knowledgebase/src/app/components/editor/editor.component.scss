@@ -14,6 +14,16 @@
   flex-grow: 1;
 }
 
+.code-language-select {
+  align-self: center;
+  margin: 0 0.5rem;
+  padding: 0.25rem;
+  border: 1px solid variables.$border-grey;
+  border-radius: variables.$border-radius;
+  background: transparent;
+  font: inherit;
+}
+
 ::ng-deep {
   .NgxEditor {
     max-height: 202px;

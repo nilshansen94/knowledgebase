@@ -5,6 +5,27 @@ import {defaultMarkdownParser, defaultMarkdownSerializer, schema} from 'prosemir
 import {FormsModule} from '@angular/forms';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {debounceTime} from 'rxjs';
+import {CodeMirrorView} from 'prosemirror-codemirror-6';
+import {minimalSetup} from 'codemirror';
+import {html} from '@codemirror/lang-html';
+import {javascript} from '@codemirror/lang-javascript';
+import {java} from '@codemirror/lang-java';
+import {css} from '@codemirror/lang-css';
+import {Node as ProseMirrorNode} from 'prosemirror-model';
+import {TextSelection} from 'prosemirror-state';
+
+const codeLanguages = {
+  html: {label: 'HTML', extension: html},
+  js: {label: 'JavaScript', extension: javascript},
+  java: {label: 'Java', extension: java},
+  css: {label: 'CSS', extension: css},
+};
+
+type CodeLanguage = keyof typeof codeLanguages;
+
+function isCodeLanguage(language: string): language is CodeLanguage {
+  return Object.prototype.hasOwnProperty.call(codeLanguages, language);
+}
 
 @Component({
   selector: 'app-editor',
@@ -23,6 +44,10 @@ export class EditorComponent implements OnDestroy {
   content = input<string>();
   contentChange = output<string>();
   showPreview = signal<boolean>(true);
+  protected readonly codeLanguages = Object.entries(codeLanguages).map(([value, language]) => ({
+    value,
+    label: language.label,
+  }));
 
 
   public readonly toolbar: Toolbar = [
@@ -36,7 +61,7 @@ export class EditorComponent implements OnDestroy {
     ['undo', 'redo'],
   ];
 
-  public currentContent = signal<string>('');
+  public currentContent = signal<Record<string, unknown> | string>('');
 
   public editor = new Editor({
     schema,
@@ -44,6 +69,24 @@ export class EditorComponent implements OnDestroy {
     keyboardShortcuts: true,
     inputRules: true,
     plugins: [],
+    nodeViews: {
+      code_block: (node, view, getPos) => {
+        const language = node.attrs['params'].trim().split(/\s+/)[0];
+        const extension = isCodeLanguage(language)
+          ? codeLanguages[language].extension()
+          : language === 'javascript' ? javascript() : [];
+        const codeMirror = new CodeMirrorView({
+          node,
+          view,
+          getPos,
+          cmOptions: {extensions: [minimalSetup, extension]},
+        });
+        const update = codeMirror.update.bind(codeMirror);
+        codeMirror.update = updatedNode =>
+          updatedNode.attrs['params'] === codeMirror.node.attrs['params'] && update(updatedNode);
+        return codeMirror;
+      },
+    },
   });
 
   parsedMarkdown = '';
@@ -60,8 +103,8 @@ export class EditorComponent implements OnDestroy {
     });
 
     this.editor.valueChanges.pipe(
-      takeUntilDestroyed(),
       debounceTime(500),
+      takeUntilDestroyed(),
     ).subscribe(event => {
       this.parsedMarkdown = this.docToMarkdown(parseContent(event, schema));
       this.contentChange.emit(this.parsedMarkdown);
@@ -76,15 +119,45 @@ export class EditorComponent implements OnDestroy {
     this.showPreview.update(showPreview => !showPreview);
   }
 
+  protected insertCodeBlock(language: string) {
+    if (!isCodeLanguage(language)) {
+      throw new Error(`Unsupported code language: ${language}`);
+    }
+
+    const {view} = this.editor;
+    const codeBlock = schema.nodes['code_block'].create({params: language});
+    const {$from} = view.state.selection;
+    const transaction = $from.parent.type === codeBlock.type
+      ? view.state.tr.insert($from.after(), codeBlock)
+      : view.state.tr.replaceSelectionWith(codeBlock);
+    let codeBlockPosition = -1;
+    transaction.doc.descendants((node, position) => {
+      if (node === codeBlock) {
+        codeBlockPosition = position;
+        return false;
+      }
+      return true;
+    });
+    if (codeBlockPosition >= 0) {
+      const afterCodeBlock = codeBlockPosition + codeBlock.nodeSize;
+      if (transaction.doc.nodeAt(afterCodeBlock)?.type.name !== 'paragraph') {
+        transaction.insert(afterCodeBlock, schema.nodes['paragraph'].create());
+      }
+      transaction.setSelection(TextSelection.create(transaction.doc, codeBlockPosition + 1));
+    }
+    view.dispatch(transaction.scrollIntoView());
+    view.focus();
+  }
+
   markdownToDoc(markdown: string) {
     return defaultMarkdownParser.parse(markdown || '');
   }
 
-  docToMarkdown(doc: any): string {
+  docToMarkdown(doc: ProseMirrorNode): string {
     return defaultMarkdownSerializer.serialize(doc);
   }
 
-  protected onChange(event: any) {
+  protected onChange(event: Record<string, unknown> | string) {
     const markdown = defaultMarkdownSerializer.serialize(
       parseContent(event, schema)
     );

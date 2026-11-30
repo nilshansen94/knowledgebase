@@ -42,6 +42,7 @@
           "node_modules/prismjs/components/prism-javascript.min.js",
           "node_modules/prismjs/components/prism-java.min.js",
           "node_modules/prismjs/components/prism-latex.min.js",
+          "node_modules/prismjs/components/prism-scss.min.js",
           "node_modules/prismjs/components/prism-sql.min.js",
           "node_modules/prismjs/components/prism-php.min.js",
           "node_modules/prismjs/components/prism-bash.min.js",

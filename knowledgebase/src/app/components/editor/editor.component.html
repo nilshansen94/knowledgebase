@@ -6,6 +6,17 @@
       [customMenuRef]="previewMenu">
     </ngx-editor-menu>
     <ng-template #previewMenu>
+      <select
+        #codeLanguage
+        class="code-language-select"
+        aria-label="Insert code block"
+        title="Insert code block"
+        (change)="insertCodeBlock(codeLanguage.value); codeLanguage.value = ''">
+        <option value="" disabled selected>Code block...</option>
+        @for (language of codeLanguages; track language.value) {
+          <option [value]="language.value">{{ language.label }}</option>
+        }
+      </select>
       <div class="NgxEditor__MenuItem NgxEditor__MenuItem--IconContainer">
         <button
           type="button"
