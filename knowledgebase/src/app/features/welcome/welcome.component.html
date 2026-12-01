@@ -1,5 +1,6 @@
 <div class="welcome">
-  <img src="assets/kb-logo.png" alt="Knowledgebase Logo" class="welcome-logo">
+  <img [src]="darkMode() ? 'assets/kb-logo-white.png': 'assets/kb-logo.png'"
+       alt="Knowledgebase Logo" class="welcome-logo">
   <h1 class="handwritten">Knowledgebase</h1>
 
   <p class="welcome-lead">

@@ -1,0 +1,10 @@
+@use "../variables";
+
+$light-theme: (
+  // background colors
+  bg-primary: variables.$background-light,
+  bg-card: #fff,
+  // text colors
+  text-primary: black,
+  text-secondary: #444,
+);

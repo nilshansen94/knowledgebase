@@ -1,0 +1,48 @@
+@use "../variables";
+@use "./light-theme";
+@use "./dark-theme";
+@use "../mixins";
+
+.theme {
+  color: mixins.theme-color(text-primary);
+}
+
+.theme.light-theme {
+  @include mixins.apply-theme(light-theme.$light-theme);
+}
+.theme.dark-theme {
+  @include mixins.apply-theme(dark-theme.$dark-theme);
+
+  input {
+    background: variables.$background-dark-input;
+    color: white;
+    border: 1px variables.$border-grey solid;
+    &::placeholder {
+      color: variables.$text-dark-secondary;
+    }
+  }
+
+  button {
+    color: black;
+
+    &.NgxEditor__MenuItem--Icon,
+    &.NgxEditor__Dropdown--Text,
+    &.NgxEditor__Dropdown--Item {
+      color: white;
+    }
+  }
+
+  // ngx-editor
+  --ngx-editor-background-color: #{variables.$background-dark-input};
+  --ngx-editor-text-color: var(--kb-text-primary);
+  --ngx-editor-placeholder-color: var(--kb-text-secondary);
+  --ngx-editor-border-color: #{variables.$border-grey};
+  --ngx-editor-menubar-bg-color: #{variables.$background-dark-input};
+  --ngx-editor-popup-bg-color: var(--kb-bg-card);
+  --ngx-editor-blockquote-color: #{variables.$border-grey};
+  --ngx-editor-seperator-color: #{variables.$border-grey};
+  --ngx-editor-menu-item-hover-bg-color: #555;
+  --ngx-editor-menu-item-active-bg-color: #304568;
+  --ngx-editor-menu-item-active-color: #b8d1ff;
+
+}

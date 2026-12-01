@@ -1,4 +1,5 @@
-@use "knowledgebase/src/variables" as variables;
+@use "../../../../styles/variables" as variables;
+@use "../../../../styles/mixins" as mixins;
 
 .new-snippet-header {
   display: flex;
@@ -11,7 +12,7 @@
   position: sticky;
   top: 0;
   z-index: 3;
-  background: variables.$background-light;
+  background: mixins.theme-color(bg-primary);
   padding-bottom: 0.5rem;
 
   & input {
