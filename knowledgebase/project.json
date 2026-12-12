@@ -47,7 +47,9 @@
           "node_modules/prismjs/components/prism-php.min.js",
           "node_modules/prismjs/components/prism-bash.min.js",
           "node_modules/ace-builds/src-min/ace.js",
-          "node_modules/ace-builds/src-min/mode-markdown.js"
+          "node_modules/ace-builds/src-min/mode-markdown.js",
+          "node_modules/ace-builds/src-min/theme-tomorrow.js",
+          "node_modules/ace-builds/src-min/theme-tomorrow_night.js"
         ]
       },
       "configurations": {

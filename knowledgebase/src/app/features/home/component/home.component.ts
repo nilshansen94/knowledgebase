@@ -2,9 +2,11 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  effect,
   ElementRef,
   EventEmitter,
   Input,
+  input,
   OnChanges,
   Output,
   SimpleChanges,
@@ -31,6 +33,10 @@ import {LMarkdownEditorModule} from 'ngx-markdown-editor';
 })
 export class HomeComponent implements OnChanges, AfterViewInit {
 
+  constructor() {
+    effect(() => this.applyTheme(this.darkMode()));
+  }
+
   addSnippet: boolean;
   editingSnippet: Snippet;
   newSnippetTitle: string;
@@ -38,8 +44,8 @@ export class HomeComponent implements OnChanges, AfterViewInit {
   currentSearch = '';
   loadingSnippets = true;
   showWysiwygEditor = true;
-
   newSnippetContent: string;
+  private aceEditor: any;
 
   public masonryOptions = {
     animations: {}
@@ -75,6 +81,8 @@ export class HomeComponent implements OnChanges, AfterViewInit {
 
   @Input()
   communityUser: number;
+
+  darkMode = input<boolean>(false);
 
   @Output()
   newSnippet = new EventEmitter<Partial<Snippet>>();
@@ -169,6 +177,15 @@ export class HomeComponent implements OnChanges, AfterViewInit {
   searchSnippets(search: string) {
     this.searchChange.emit(search);
     this.currentSearch = search;
+  }
+
+  onEditorLoaded(editor: any) {
+    this.aceEditor = editor;
+    this.applyTheme(this.darkMode());
+  }
+
+  private applyTheme(dark: boolean) {
+    this.aceEditor?.setOptions({theme: dark ? 'ace/theme/tomorrow_night' : 'ace/theme/tomorrow'});
   }
 
 }

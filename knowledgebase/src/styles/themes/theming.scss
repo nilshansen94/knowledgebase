@@ -2,6 +2,7 @@
 @use "./light-theme";
 @use "./dark-theme";
 @use "../mixins";
+@use "sass:color";
 
 .theme {
   color: mixins.theme-color(text-primary);
@@ -18,17 +19,34 @@
     color: white;
     border: 1px variables.$border-grey solid;
     &::placeholder {
-      color: variables.$text-dark-secondary;
+      color: color.adjust(variables.$text-dark-secondary, $lightness: -20%);
     }
   }
 
   button {
     color: black;
 
+    &.secondary {
+      background: variables.$background-dark-input;
+      color: white;
+    }
+
     &.NgxEditor__MenuItem--Icon,
     &.NgxEditor__Dropdown--Text,
     &.NgxEditor__Dropdown--Item {
       color: white;
+    }
+  }
+
+  .md-editor-container {
+    .tool-bar {
+      background-color: variables.$background-dark-input !important;
+      button i {
+        color: white;
+      }
+    }
+    .preview-panel {
+      background-color: rgb(29, 31, 33) !important;
     }
   }
 

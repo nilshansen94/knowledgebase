@@ -28,7 +28,7 @@
         [(content)]="newSnippetContent"
       />
     } @else {
-      <md-editor [(ngModel)]="newSnippetContent"/>
+      <md-editor [(ngModel)]="newSnippetContent" (onEditorLoaded)="onEditorLoaded($event)"/>
     }
 
     @if (addSnippet) {

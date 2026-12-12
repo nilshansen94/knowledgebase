@@ -58,11 +58,9 @@ h5 {
   }
 
   button {
-    background-color: color.adjust(variables.$border-grey, $lightness: 25%);
     line-height: 1em;
     padding: 3px;
     margin-left: 3px;
-    border: 1px variables.$border-grey solid;
 
     span {
       font-size: 1.25rem;
