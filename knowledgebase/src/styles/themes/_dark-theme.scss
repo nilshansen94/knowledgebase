@@ -4,7 +4,9 @@ $dark-theme: (
   // background colors
   bg-primary: variables.$background-dark,
   bg-card: #414141,
+  bg-chip: variables.$background-dark-input,
   // text colors
   text-primary: #ffffff,
   text-secondary: variables.$text-dark-secondary,
+  text-chip: #8eb5ff,
 );

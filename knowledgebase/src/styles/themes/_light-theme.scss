@@ -4,7 +4,9 @@ $light-theme: (
   // background colors
   bg-primary: variables.$background-light,
   bg-card: #fff,
+  bg-chip: #d4e3ff,
   // text colors
   text-primary: black,
   text-secondary: #444,
+  text-chip: rgba(var(--bs-link-color-rgb)),
 );

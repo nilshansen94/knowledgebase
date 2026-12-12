@@ -1,4 +1,5 @@
 @use "../../../../styles/variables" as variables;
+@use "../../../../styles/mixins";
 @use "sass:color";
 
 :host {
@@ -107,7 +108,8 @@ markdown ::ng-deep ul {
 
 .user {
   text-decoration: none;
-  background: #d4e3ff;
+  background: mixins.theme-color(bg-chip);
+  color: mixins.theme-color(text-chip);
   padding: 0.25em;
   border-radius: 5px;
   font-size: 0.75em;

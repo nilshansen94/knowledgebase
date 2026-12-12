@@ -38,6 +38,10 @@
     }
   }
 
+  .NgxEditor .cm-editor.cm-focused {
+    outline-color: variables.$border-grey;
+  }
+
   .md-editor-container {
     .tool-bar {
       background-color: variables.$background-dark-input !important;

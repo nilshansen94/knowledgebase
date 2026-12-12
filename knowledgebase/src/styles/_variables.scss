@@ -2,9 +2,11 @@ $theme-properties: (
   // background colors
   bg-primary: null,
   bg-card: null,
+  bg-chip: null,
   // text colors
   text-primary: null,
   text-secondary: null,
+  text-chip: null,
 );
 
 //sizes
@@ -14,7 +16,7 @@ $media-query: 768px;
 
 //colors
 $background-dark-input: #212121;
-$background-dark: #2d2d2d; //#343a40;
+$background-dark: rgb(55, 55, 55); //#343a40;
 $background-dark-hover: #414141;
 $background-light: #f8f8f8; //#f8f9fa;
 $border-grey: #a3a3a3;
