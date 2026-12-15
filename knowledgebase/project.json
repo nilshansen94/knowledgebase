@@ -19,6 +19,7 @@
           "knowledgebase/src/favicon.ico",
           "knowledgebase/src/assets",
           "knowledgebase/src/assets/kg-logo.png",
+          "knowledgebase/src/assets/kg-logo-white.png",
           "knowledgebase/src/.htaccess",
           {
             "glob": "**/*",
