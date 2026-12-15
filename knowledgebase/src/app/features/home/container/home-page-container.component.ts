@@ -25,6 +25,7 @@ import {take} from 'rxjs';
         [hasMore]="pagingService.hasMore$ | async"
         [selectedSnippetId]="snippetsService.selectedSnippet$ | async"
         [hasFolders]="sidenavService.hasFolders$ | async"
+        [darkMode]="appService.darkMode()"
         (loadMore)="snippetsService.loadMore()"
         (newSnippet)="snippetsService.addSnippet($event)"
         (editSnippet)="editSnippet($event)"

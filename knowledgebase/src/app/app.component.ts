@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, DOCUMENT, effect, inject} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import {SidenavContainerComponent} from './features/sidenav/container/sidenav-container.component';
@@ -44,6 +44,15 @@ export class AppComponent {
   private readonly sidenavService = inject(SidenavService);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly http = inject(MyHttpService);
+
+  private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    effect(() => {
+      this.document.documentElement.dataset['bsTheme'] =
+        this.appService.darkMode() ? 'dark' : 'light';
+    });
+  }
 
   currentPath$ = this.router.events.pipe(
     filter(e => e instanceof NavigationEnd),

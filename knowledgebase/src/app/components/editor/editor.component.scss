@@ -1,0 +1,36 @@
+@use "../../../styles/variables" as variables;
+
+.editor-container {
+  margin: 0.5em 0;
+  display: flex;
+  flex-direction: row;
+  column-gap: 2rem;
+}
+
+.preview-panel {
+  border: 1px variables.$border-grey solid;
+  border-radius: variables.$border-radius;
+  padding: 0.5rem;
+  flex-grow: 1;
+}
+
+.code-language-select {
+  align-self: center;
+  margin: 0 0.5rem;
+  padding: 0.25rem;
+  border: 1px solid variables.$border-grey;
+  border-radius: variables.$border-radius;
+  background: transparent;
+  font: inherit;
+}
+
+::ng-deep {
+  .NgxEditor {
+    max-height: 202px;
+    overflow-y: auto;
+  }
+
+  .NgxEditor__Content {
+    min-height: 200px;
+  }
+}

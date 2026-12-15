@@ -1,4 +1,4 @@
-@use "knowledgebase/src/variables" as variables;
+@use "../../../../styles/variables" as variables;
 
 p {
   color: white;
@@ -40,7 +40,7 @@ p {
 
 .sidenav-left, .sidenav-left-2 {
   overflow: auto;
-  border-top: 1px variables.$border-grey solid;
+  border-right: 1px variables.$border-grey solid;
 }
 
 .sidenav-left {

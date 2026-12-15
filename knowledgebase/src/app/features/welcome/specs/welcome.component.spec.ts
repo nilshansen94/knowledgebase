@@ -14,6 +14,7 @@ describe('WelcomeComponent', () => {
 
     fixture = TestBed.createComponent(WelcomeComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('darkMode', false);
     fixture.detectChanges();
   });
 

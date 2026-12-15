@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, Input, model, Output} from '@angular/core';
 
 import {RouterLink} from '@angular/router';
 import {PATHS} from '../../../utils/paths';
@@ -21,16 +21,22 @@ export class HeaderComponent {
   @Input()
   isLoggedIn: boolean;
 
+  @Input() communityUserName: string;
+
   @Output()
   logout = new EventEmitter<void>();
 
   @Output()
   toggleSidenav = new EventEmitter<void>();
 
-  @Input() communityUserName: string;
+  public darkMode = model<boolean>();
 
   emitLogout() {
     this.logout.emit();
+  }
+
+  toggleDarkMode() {
+    this.darkMode.set(!this.darkMode());
   }
 
 }

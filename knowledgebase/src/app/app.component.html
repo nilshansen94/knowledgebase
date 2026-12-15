@@ -1,31 +1,34 @@
-@if((notificationService.notifications$ | async)?.length > 0){
-  <app-notification
-    [notifications]="notificationService.notifications$ | async"
-    (closed)="notificationService.remove($event)"
-    (clearAll)="notificationService.clear()"
+<div class="theme" [class.dark-theme]="appService.darkMode()" [class.light-theme]="!appService.darkMode()">
+  @if ((notificationService.notifications$ | async)?.length > 0) {
+    <app-notification
+      [notifications]="notificationService.notifications$ | async"
+      (closed)="notificationService.remove($event)"
+      (clearAll)="notificationService.clear()"
+    />
+  }
+
+  <app-header
+    [isLoggedIn]="authService.isLoggedIn$ | async"
+    [currentPath]="currentPath$ | async"
+    [communityUserName]="communityUserName$ | async"
+    [(darkMode)]="appService.darkMode"
+    (logout)="loginService.logout()"
+    (toggleSidenav)="toggleSidenav()"
   />
-}
 
-<app-header
-  [isLoggedIn]="authService.isLoggedIn$ | async"
-  [currentPath]="currentPath$ | async"
-  [communityUserName]="communityUserName$ | async"
-  (logout)="loginService.logout()"
-  (toggleSidenav)="toggleSidenav()"
-/>
+  <div class="main-wrapper">
+    <nav [hidden]="appService.hideNav$ |async">
+      @if (authService.isLoggedIn$ |async) {
+        <app-sidenav-container/>
+      } @else {
+        <app-demo-sidenav-container/>
+      }
+    </nav>
 
-<div class="main-wrapper">
-  <nav [hidden]="appService.hideNav$ |async">
-    @if (authService.isLoggedIn$ |async) {
-      <app-sidenav-container/>
-    } @else {
-      <app-demo-sidenav-container/>
-    }
-  </nav>
+    <main>
+      <router-outlet/>
+    </main>
+  </div>
 
-  <main>
-    <router-outlet />
-  </main>
+  <app-context-menu></app-context-menu>
 </div>
-
-<app-context-menu></app-context-menu>

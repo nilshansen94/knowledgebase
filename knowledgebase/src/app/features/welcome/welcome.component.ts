@@ -11,6 +11,7 @@ import {RouterLink} from '@angular/router';
 })
 export class WelcomeComponent {
 
+  public darkMode = input.required<boolean>();
   public loggedIn = input<boolean>(false);
 
 }

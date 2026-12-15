@@ -1,25 +1,32 @@
-@use "knowledgebase/src/variables" as variables;
+@use "../../../../styles/variables" as variables;
+@use "../../../../styles/mixins" as mixins;
+
+.new-snippet-header {
+  display: flex;
+  flex-direction: row;
+  margin-left: 0.5em;
+  column-gap: 0.5em;
+}
 
 .editor {
   position: sticky;
   top: 0;
   z-index: 3;
-  background: variables.$background-light;
+  background: mixins.theme-color(bg-primary);
   padding-bottom: 0.5rem;
 
   & input {
-    margin-bottom: 0.5rem;
     font-size: 1.5em;
     border: 1px variables.$border-grey solid;
     border-radius: variables.$border-radius;
   }
   button.snippet-public {
-    margin-left: 0.5em;
     font-size: 1.5em;
   }
-  md-editor ::ng-deep .preview-panel {
-    white-space: break-spaces;
-  }
+}
+
+button.active {
+  background: variables.$blue-light;
 }
 
 .action-bar {

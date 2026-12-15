@@ -1,4 +1,4 @@
-import {inject, Injectable} from '@angular/core';
+import {inject, Injectable, signal} from '@angular/core';
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {BehaviorSubject, distinctUntilChanged, filter, map, tap} from 'rxjs';
 import {Folder} from '@kb-rest/shared';
@@ -23,6 +23,8 @@ export class AppService {
       })
     ).subscribe();
   }
+
+  public darkMode = signal<boolean>(window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   //todo move all to sidenavService ?
   hideNav$ = this.router.events.pipe(

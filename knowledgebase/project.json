@@ -19,6 +19,7 @@
           "knowledgebase/src/favicon.ico",
           "knowledgebase/src/assets",
           "knowledgebase/src/assets/kg-logo.png",
+          "knowledgebase/src/assets/kg-logo-white.png",
           "knowledgebase/src/.htaccess",
           {
             "glob": "**/*",
@@ -27,7 +28,7 @@
           }
         ],
         "styles": [
-          "knowledgebase/src/styles.scss",
+          "knowledgebase/src/styles/styles.scss",
           "node_modules/bootstrap/dist/css/bootstrap.min.css",
           "node_modules/font-awesome/css/font-awesome.min.css",
           "node_modules/ngx-markdown-editor/assets/highlight.js/agate.min.css",
@@ -42,11 +43,14 @@
           "node_modules/prismjs/components/prism-javascript.min.js",
           "node_modules/prismjs/components/prism-java.min.js",
           "node_modules/prismjs/components/prism-latex.min.js",
+          "node_modules/prismjs/components/prism-scss.min.js",
           "node_modules/prismjs/components/prism-sql.min.js",
           "node_modules/prismjs/components/prism-php.min.js",
           "node_modules/prismjs/components/prism-bash.min.js",
           "node_modules/ace-builds/src-min/ace.js",
-          "node_modules/ace-builds/src-min/mode-markdown.js"
+          "node_modules/ace-builds/src-min/mode-markdown.js",
+          "node_modules/ace-builds/src-min/theme-tomorrow.js",
+          "node_modules/ace-builds/src-min/theme-tomorrow_night.js"
         ]
       },
       "configurations": {

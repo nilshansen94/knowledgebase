@@ -1,4 +1,5 @@
-@use "../variables" as variables;
+@use "../styles/variables" as variables;
+@use "../styles/mixins" as mixins;
 
 .main-wrapper {
   position: absolute;
@@ -33,7 +34,8 @@ nav {
 }*/
 
 main {
-  background: variables.$background-light;
+  //background: mixins.theme-color(bg-primary);
+  background: mixins.theme-color(bg-primary);
   flex-grow: 1;
   padding: 1rem;
   h1 {

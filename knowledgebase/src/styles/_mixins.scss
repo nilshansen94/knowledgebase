@@ -1,0 +1,26 @@
+@use "sass:map";
+@use "variables";
+
+//from: https://javascript.plainenglish.io/0668a94f1d55
+@mixin apply-theme($theme-map) {
+  // Check that the theme defines every key from $theme-properties
+  @each $property in map.keys(variables.$theme-properties) {
+    @if not map.has-key($theme-map, $property) {
+      @error "Theme is missing property '#{$property}'";
+    }
+  }
+
+  // Generate CSS custom properties from theme
+  @each $property, $value in $theme-map {
+    --kb-#{$property}: #{$value};
+  }
+}
+
+// Helper function to use theme colors
+@function theme-color($color-name) {
+  @if not map.has-key(variables.$theme-properties, $color-name) {
+    @error "Unknown theme color '#{$color-name}'";
+  }
+
+  @return var(--kb-#{$color-name});
+}

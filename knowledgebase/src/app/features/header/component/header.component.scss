@@ -1,4 +1,4 @@
-@use "../../../../variables" as variables;
+@use "../../../../styles/variables" as variables;
 
 .burger-menu {
   display: none;
@@ -19,6 +19,7 @@ header {
   height: 50px;
   padding: 0;
   background: variables.$background-dark;
+  border-bottom: 1px variables.$border-grey solid;
   color: white;
   display: flex;
   flex-direction: row;
@@ -59,6 +60,7 @@ img {
 .nav-item {
   display: flex;
   align-items: center;
+  cursor: pointer;
   a {
     color: white;
     padding: 0.5em;

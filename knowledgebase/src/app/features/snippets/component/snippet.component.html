@@ -11,13 +11,13 @@
       </div>
       <div class="icons-edit">
         @if (canEdit) {
-          <button (click)="togglePublicSnippet()" title="Make snippet {{snippet.public ? 'private':'public'}}">
+          <button (click)="togglePublicSnippet()" title="Make snippet {{snippet.public ? 'private':'public'}}" class="secondary">
             <span class="material-icons">{{snippet.public ? 'lock': 'public'}}</span>
           </button>
-          <button (click)="doEditSnippet()" title="Edit snippet">
+          <button (click)="doEditSnippet()" title="Edit snippet" class="secondary">
             <span class="material-icons edit-snippet">edit</span>
           </button>
-          <button (click)="doDeleteSnippet()" (mouseleave)="confirmDelete = false" title="Delete snippet" [disabled]="pendingRequest">
+          <button (click)="doDeleteSnippet()" (mouseleave)="confirmDelete = false" title="Delete snippet" [disabled]="pendingRequest" class="secondary">
             @if (!confirmDelete) {
               <span class="material-icons delete-snippet">delete</span>
             }
